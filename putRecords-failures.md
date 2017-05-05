@@ -1,4 +1,6 @@
-Kinesis will reject writes **all the time**. The response will generally look like:
+Kinesis will reject writes **all the time**. You can listen on the `kinesis.putRecords` listener and look for these.
+
+The response will generally look like:
 ```
 {FailedRecordCount: 3, Records: [
   {ErrorCode: InternalFailure, ErrorMessage: Internal service failure.},
