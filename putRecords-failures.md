@@ -21,3 +21,5 @@ Or you may get a partial failure like:
   {ErrorCode: ProvisionedThroughputExceededException, ErrorMessage: Rate exceeded for shard shardId-000000000000 in stream demo under account 1683282299.}
 ]}
 ```
+
+A complete error can also occur, and a standard `error` event will be emitted.
