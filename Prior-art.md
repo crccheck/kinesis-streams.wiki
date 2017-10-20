@@ -6,5 +6,11 @@ This library exists because I couldn't find a Kinesis producer library (KPL) in 
 
 * At the time, it did not support periodic flushes. [kinesis-write-stream#5](https://github.com/voldern/kinesis-write-stream/pull/5)
 * Couldn't instrument because it didn't event events
+* Some questionable code quality issues
+
+### [kinesis-writable](https://github.com/auth0/kinesis-writable)
+
+* It's just for Bunyan
+* Some questionable code quality issues
 
 ### [kinesis](https://github.com/mhart/kinesis) Dead 💀
