@@ -8,9 +8,11 @@ This library exists because I couldn't find a Kinesis producer library (KPL) in 
 * Couldn't instrument because it didn't event events
 * Some small issues, mostly around how it reassigns `this.queue`
 
-### [kinesis-writable](https://github.com/auth0/kinesis-writable)
+### [aws-kinesis-writable](https://github.com/auth0/kinesis-writable)
 
 * It's just for Bunyan
 * Some small issues, mostly around retry
 
 ### [kinesis](https://github.com/mhart/kinesis) Dead 💀
+
+### [kinesis-writable](https://www.npmjs.com/package/kinesis-writable) Dead 💀
