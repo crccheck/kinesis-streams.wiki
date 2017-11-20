@@ -22,11 +22,15 @@ const promClient = require('prom-client')
 userRecordsPutCounter = new promClient.Counter({
   name: 'kinesis_user_records_put_total',
   help: 'Count of how many logical user records were put successfully',
-  labelNames: ['topic'],
+  labelNames: ['topic', 'shard'],
 })
 
 kinesisWriter.on('kinesis.putRecords', (response) => {
-  userRecordsPutCounter.labels(TOPIC).inc(response.Records.length - response.FailedRecordCount);
+  response.Records.forEach((x) => {
+    if (x.ShardId) {
+      userRecordsPutCounter.labels(TOPIC, x.ShardId).inc();
+    }
+  });
 });
 ```
 
