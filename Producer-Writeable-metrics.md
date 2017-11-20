@@ -20,6 +20,17 @@ How to get the same metrics as the official [KPL](https://github.com/awslabs/ama
 
 > Count of how many Amazon Kinesis records were put successfully. Recall that each Amazon Kinesis record can contain multiple user records.
 
+```js
+exports.kinesisRecordsPutCounter = new promClient.Counter({
+  name: 'kinesis_records_put_total',
+  help: 'Count of how many Amazon Kinesis records were put successfully',
+  labelNames: ['topic'],
+})
+
+kinesisWriter.on('kinesis.putRecords', (response) => {
+  kinesisRecordsPutCounter.labels(TOPIC).inc()
+})
+```
 #### Kinesis Records Data Put
 
 > Bytes in the Amazon Kinesis records.
