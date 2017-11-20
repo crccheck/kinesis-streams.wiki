@@ -1,5 +1,11 @@
 How to get the same metrics as the official [KPL](https://github.com/awslabs/amazon-kinesis-producer/blob/master/metrics.md)
 
+Sample code based on [Prom Client](https://github.com/siimon/prom-client)
+
+```
+const promClient = require('prom-client')
+```
+
 #### User Record Received
 
 > Count of how many logical user records were received by the KPL core for putting.
@@ -11,6 +17,18 @@ How to get the same metrics as the official [KPL](https://github.com/awslabs/ama
 #### User Records Put
 
 > Count of how many logical user records were put successfully.
+
+```js
+userRecordsPutCounter = new promClient.Counter({
+  name: 'kinesis_user_records_put_total',
+  help: 'Count of how many logical user records were put successfully',
+  labelNames: ['topic'],
+})
+
+kinesisWriter.on('kinesis.putRecords', (response) => {
+  userRecordsPutCounter.labels(TOPIC).inc(response.Records.length - response.FailedRecordCount);
+});
+```
 
 #### User Records Data Put
 
